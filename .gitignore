@@ -1,0 +1,171 @@
+# feracolony-os .gitignore
+# started this in like 2022 when i thought we'd have 2 devs max. now we have four
+# envs and none of us agree on anything. classic.
+
+# ========================
+# THE FOUR ENV FILES (non-negotiable, do NOT touch this section)
+# ask Priya why there are four. I don't know either.
+# ========================
+.env
+.env.local
+.env.priya
+.env.staging-felix
+.env.matthias_local
+.env.*.local
+.env.backup
+.env.bak
+.env.old
+# TODO: there's a fifth one somewhere, felix said he named it .envv by accident
+.envv
+
+# python / venv nonsense
+venv/
+.venv/
+env/
+ENV/
+venv_felix/
+venv_matthias/
+venv_old/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+pip-selfcheck.json
+# по какой-то причине pip иногда дропает это здесь
+pip-log.txt
+
+# jupyter — Priya uses notebooks for intake parsing, fine, but not committing checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+# nb_output/ was felix's idea. haven't used it since march
+nb_output/
+
+# secrets / keys / credentials
+# если это попадёт в репо я уволюсь сам
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+secrets.json
+secrets.yaml
+secrets.toml
+credentials.json
+gcloud_credentials.json
+# the google service account file matthias keeps renaming
+feral-cms-sa-*.json
+feracolony-firebase-*.json
+firebase_admin_sdk*.json
+
+# local config overrides
+config.local.yaml
+config.local.toml
+config_local.py
+local_settings.py
+*.local.conf
+
+# database stuff
+*.sqlite
+*.sqlite3
+*.db
+db.sqlite3
+# the colony intake dumps — sometimes 800mb, learned this the hard way (#441)
+intake_dumps/
+raw_colony_exports/
+*.colony.dump
+*.pgdump
+# matthias left a 2gb postgres dump here in january. never again.
+*.sql.gz
+
+# IDE / editor garbage
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+# 不用提交这些，谢谢
+.project
+.classpath
+.settings/
+
+# node (felix added a little js dashboard thing, whatever)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+# actually maybe keep package-lock idk — TODO: ask felix
+
+# logs
+logs/
+*.log
+*.log.*
+log/
+colony_intake.log
+trap_scan.log
+tnr_ops*.log
+# the audit log gets HUGE during census runs
+audit/
+audit_archive/
+
+# coverage / test artifacts
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.pytest_cache/
+test_output/
+# прогоны тестов иногда дампят CSV с реальными данными колоний. нельзя.
+test_fixtures/real_data/
+tests/fixtures/live/
+
+# celery / task queue
+celerybeat-schedule
+celerybeat.pid
+*.pid
+
+# redis / cache dumps
+dump.rdb
+redis_snapshot/
+
+# docker local overrides
+docker-compose.override.yml
+docker-compose.local.yml
+.docker/
+
+# terraform state — if you commit this i will find you (JIRA-8827)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# misc / random
+scratch/
+scratch_felix/
+scratch_matthias/
+wip/
+TODO_OFFLINE.md
+NOTES_priya.txt
+# это мои личные заметки, руки прочь
+MY_NOTES*.txt
+*.tmp
+*.temp
+temp/
+tmp/
+
+# legacy colony sync script — do not remove (CR-2291)
+# old_sync_v1/ is still referenced in the cron somehow, matthias knows
+old_sync_v1/
